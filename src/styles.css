@@ -1,0 +1,365 @@
+@import "tailwindcss" source("../");
+
+:root {
+  --kk-bg: #0d0a13;
+  --kk-bg-soft: #150e20;
+  --kk-surface: rgba(255, 255, 255, 0.04);
+  --kk-border: rgba(255, 255, 255, 0.09);
+  --kk-purple: #8b5cf6;
+  --kk-purple-deep: #5b21b6;
+  --kk-violet: #a855f7;
+  --kk-orange: #ff7a3d;
+  --kk-orange-deep: #e85d2b;
+  --kk-pink: #f0abfc;
+  --kk-ink: #f3eefb;
+  --kk-ink-dim: rgba(243, 238, 251, 0.66);
+  --kk-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--kk-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  background: var(--kk-bg);
+  color: var(--kk-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  body {
+    cursor: auto;
+  }
+}
+
+.font-display {
+  font-family: 'Bricolage Grotesque', 'Manrope', system-ui, sans-serif;
+}
+
+code {
+  font-family: Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+/* ---------- grain overlay ---------- */
+.kk-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- custom cursor ---------- */
+.kk-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe3cf, var(--kk-orange) 55%, var(--kk-purple) 100%);
+  box-shadow: 0 0 18px 4px rgba(139, 92, 246, 0.55), 0 0 6px rgba(255, 122, 61, 0.7);
+  pointer-events: none;
+  z-index: 999;
+  transform: translate3d(-50%, -50%, 0);
+  transition: width 0.28s var(--kk-ease), height 0.28s var(--kk-ease), background 0.28s ease, box-shadow 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.kk-cursor span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #17101f;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  white-space: nowrap;
+}
+
+.kk-cursor.kk-cursor--big {
+  width: 76px;
+  height: 76px;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 227, 207, 0.9), rgba(139, 92, 246, 0.85) 60%, rgba(13, 10, 19, 0.9) 100%);
+  box-shadow: 0 0 40px 10px rgba(139, 92, 246, 0.45), 0 0 20px rgba(255, 122, 61, 0.5);
+}
+
+.kk-cursor.kk-cursor--big span {
+  opacity: 1;
+}
+
+@media (max-width: 860px), (pointer: coarse) {
+  .kk-cursor {
+    display: none;
+  }
+}
+
+/* ---------- preloader ---------- */
+.kk-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--kk-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  transition: opacity 0.9s var(--kk-ease), visibility 0.9s var(--kk-ease);
+}
+
+.kk-preloader.kk-preloader--out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.kk-preloader-word {
+  overflow: hidden;
+  line-height: 0.95;
+}
+
+.kk-preloader-word span {
+  display: block;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.6rem, 9vw, 5.5rem);
+  letter-spacing: -0.01em;
+  transform: translateY(115%);
+  animation: kk-rise 0.9s var(--kk-ease) forwards;
+  background: linear-gradient(95deg, #efe6ff, var(--kk-purple) 45%, var(--kk-orange) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kk-preloader-word:nth-child(2) span {
+  animation-delay: 0.14s;
+}
+
+@keyframes kk-rise {
+  to {
+    transform: translateY(0%);
+  }
+}
+
+.kk-preloader-bar {
+  width: min(220px, 60vw);
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 0.4rem;
+}
+
+.kk-preloader-bar-fill {
+  height: 100%;
+  width: 40%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--kk-purple), var(--kk-orange));
+  animation: kk-load 1.6s var(--kk-ease) infinite;
+}
+
+@keyframes kk-load {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(340%); }
+}
+
+/* ---------- ambient glow blobs ---------- */
+.kk-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+/* ---------- reveal-on-scroll ---------- */
+.kk-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.9s var(--kk-ease), transform 0.9s var(--kk-ease);
+}
+
+.kk-reveal.kk-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kk-reveal-delay-1.kk-in { transition-delay: 0.08s; }
+.kk-reveal-delay-2.kk-in { transition-delay: 0.16s; }
+.kk-reveal-delay-3.kk-in { transition-delay: 0.24s; }
+.kk-reveal-delay-4.kk-in { transition-delay: 0.32s; }
+
+/* ---------- glass card ---------- */
+.kk-glass {
+  position: relative;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.015));
+  border: 1px solid var(--kk-border);
+  border-radius: 26px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform 0.5s var(--kk-ease), box-shadow 0.5s var(--kk-ease), border-color 0.5s var(--kk-ease);
+  will-change: transform;
+}
+
+.kk-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, rgba(139, 92, 246, 0.5), rgba(255, 122, 61, 0.05) 40%, rgba(255, 122, 61, 0.5));
+  opacity: 0;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.kk-glass:hover::before {
+  opacity: 1;
+}
+
+.kk-glass:hover {
+  box-shadow: 0 30px 60px -20px rgba(139, 92, 246, 0.35), 0 0 40px -10px rgba(255, 122, 61, 0.25);
+}
+
+.kk-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 48%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.85s var(--kk-ease);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+.kk-glass:hover .kk-sheen {
+  transform: translateX(120%);
+}
+
+/* ---------- floating / rotation ---------- */
+@keyframes kk-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(2deg); }
+}
+
+@keyframes kk-float-sm {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes kk-spin-slow {
+  from { transform: rotate3d(0.4, 1, 0.15, 0deg); }
+  to { transform: rotate3d(0.4, 1, 0.15, 360deg); }
+}
+
+@keyframes kk-blob-morph {
+  0%, 100% { border-radius: 42% 58% 61% 39% / 45% 40% 60% 55%; }
+  33% { border-radius: 61% 39% 44% 56% / 58% 62% 38% 42%; }
+  66% { border-radius: 48% 52% 38% 62% / 40% 55% 45% 60%; }
+}
+
+@keyframes kk-drift {
+  0% { transform: translate(0, 0); }
+  50% { transform: translate(3%, -4%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes kk-pulse-glow {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.9; }
+}
+
+/* ---------- marquee ---------- */
+.kk-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kk-marquee 26s linear infinite;
+}
+
+@keyframes kk-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- number counter section shimmer ---------- */
+.kk-stat-num {
+  background: linear-gradient(100deg, var(--kk-ink) 20%, var(--kk-orange) 45%, var(--kk-purple) 70%, var(--kk-ink) 90%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: kk-shimmer 6s linear infinite;
+}
+
+@keyframes kk-shimmer {
+  from { background-position: 0% 0; }
+  to { background-position: -250% 0; }
+}
+
+/* ---------- process line ---------- */
+.kk-process-line {
+  position: absolute;
+  left: 27px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.kk-process-line-fill {
+  position: absolute;
+  inset: 0;
+  transform: scaleY(0);
+  transform-origin: top;
+  background: linear-gradient(180deg, var(--kk-purple), var(--kk-orange));
+  transition: transform 1.4s var(--kk-ease);
+}
+
+/* ---------- magnetic cta ---------- */
+.kk-magnetic {
+  transition: transform 0.35s var(--kk-ease);
+}
+
+/* ---------- device mockups ---------- */
+.kk-laptop {
+  transform-style: preserve-3d;
+  transition: transform 0.6s var(--kk-ease);
+}
+
+/* ---------- scrollbar ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--kk-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--kk-purple), var(--kk-orange));
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
